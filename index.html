@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>wordly! Offline voice typing for Android</title>
+<meta name="claude:search" content="Landing and download page for wordly!, a free, open-source, offline English voice-typing keyboard for Android. Includes an animated wordmark, a phone mockup with a gradient voice bar, a click-to-play dictation simulator, model comparison, install steps and an APK download box. Black and white editorial look with a purple-pink accent; similar to Wispr Flow or Gboard voice typing pages.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff;--fg:#0a0a0a;--mut:#5f5f66;--line:#e4e4e7;--card:#f7f7f8;--g:linear-gradient(135deg,#7C3AED,#EC4899);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b0b0d;--fg:#f4f4f5;--mut:#9b9ba4;--line:#27272c;--card:#131317}}
+:root[data-theme="dark"]{--bg:#0b0b0d;--fg:#f4f4f5;--mut:#9b9ba4;--line:#27272c;--card:#131317}
+*{box-sizing:border-box;margin:0}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+body{background:var(--bg);color:var(--fg);font:400 17px/1.6 "Instrument Sans",system-ui,sans-serif;transition:background .4s,color .4s;overflow-x:hidden}
+h1,h2,h3,.disp{font-family:"Bricolage Grotesque","Instrument Sans",system-ui,sans-serif;font-weight:800;letter-spacing:-.03em;line-height:1.02}
+.wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+section{padding:96px 0;border-top:1px solid var(--line)}
+h2{font-size:clamp(34px,5.2vw,58px);max-width:15ch;margin-bottom:18px}
+.lead{color:var(--mut);max-width:56ch;margin-bottom:40px}
+nav{display:flex;justify-content:space-between;align-items:center;padding:20px 0}
+.logo{font:800 26px "Bricolage Grotesque",sans-serif;letter-spacing:-.04em;text-decoration:none;color:var(--fg)}
+.logo i{display:inline-block;width:.2em;height:.2em;border-radius:50%;background:var(--g);margin-left:.04em}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid #7C3AED;outline-offset:3px}
+.tg{border:1px solid var(--line);background:transparent;border-radius:99px;padding:8px 16px;font-size:14px;transition:border-color .2s}
+.tg:hover{border-color:var(--fg)}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;padding:40px 0 100px}
+.mark{display:flex;align-items:flex-end;font:800 clamp(70px,13vw,150px)/.9 "Bricolage Grotesque",sans-serif;letter-spacing:-.05em;margin-bottom:26px}
+.mark span{display:inline-block;opacity:0;animation:pop .9s cubic-bezier(.3,1.7,.5,1) forwards;animation-delay:calc(var(--k)*90ms + 150ms);transform-origin:50% 90%}
+.bang{display:flex;flex-direction:column;align-items:center;margin-left:.06em;height:.74em;justify-content:space-between}
+.bang b{width:.12em;height:.5em;border-radius:.07em;background:var(--fg);display:block;opacity:0;animation:pop .8s cubic-bezier(.3,1.7,.5,1) 780ms forwards}
+.bang em{width:.2em;height:.2em;border-radius:50%;background:var(--g);display:block;opacity:0;box-shadow:0 0 .3em rgba(168,85,247,.6);animation:drop 1.1s cubic-bezier(.3,1.4,.5,1) 1000ms forwards}
+@keyframes pop{0%{opacity:0;transform:translateY(.5em) scale(.3)}60%{opacity:1;transform:translateY(-.06em) scale(1.12)}100%{opacity:1;transform:none}}
+@keyframes drop{0%{opacity:0;transform:translateY(-3.2em)}45%{opacity:1;transform:translateY(0) scaleY(.7)}65%{transform:translateY(-.55em) scaleY(1.1)}82%{transform:translateY(0) scaleY(.92)}100%{opacity:1;transform:none}}
+.tag{font:800 clamp(22px,3vw,32px)/1.15 "Bricolage Grotesque",sans-serif;letter-spacing:-.025em;max-width:20ch;margin-bottom:20px}
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px}
+.badges span{border:1px solid var(--line);border-radius:99px;padding:5px 13px;font-size:14px;color:var(--mut)}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--g);color:#fff;border:0;border-radius:16px;padding:16px 26px;font-weight:600;font-size:17px;box-shadow:0 8px 30px -6px rgba(168,85,247,.55);transition:transform .25s cubic-bezier(.3,1.6,.5,1),box-shadow .25s;text-decoration:none}
+.btn:hover{transform:translateY(-3px) scale(1.03);box-shadow:0 14px 40px -6px rgba(236,72,153,.6)}
+.btn.big{font-size:22px;padding:22px 38px;border-radius:20px;animation:pulse 2.6s ease-in-out infinite}
+@keyframes pulse{50%{box-shadow:0 8px 60px 4px rgba(236,72,153,.55)}}
+.meta{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:16px;font-size:14px;color:var(--mut)}
+.hash{font:13px ui-monospace,Menlo,monospace;border:1px solid var(--line);border-radius:8px;padding:4px 10px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.phone{width:290px;max-width:100%;margin:0 auto;background:#050506;border-radius:42px;padding:11px;border:1px solid #2d2d33;box-shadow:0 40px 80px -30px rgba(124,58,237,.5);animation:float 5s ease-in-out infinite;color:#f4f4f5}
+@keyframes float{50%{transform:translateY(-14px) rotate(.6deg)}}
+.scr{background:#0f0f12;border-radius:32px;padding:14px;min-height:430px;display:flex;flex-direction:column}
+.stat{display:flex;justify-content:center;margin-bottom:12px}
+.pill{font-size:12px;border:1px solid #34343b;border-radius:99px;padding:4px 12px;color:#c9c9d1;display:inline-flex;gap:6px;align-items:center}
+.pill:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--g)}
+.msgs{flex:1;display:flex;flex-direction:column;justify-content:flex-end;gap:8px;padding:6px 0 12px;font-size:14px;line-height:1.45}
+.bub{align-self:flex-end;background:var(--g);border-radius:18px 18px 4px 18px;padding:10px 14px;max-width:92%;min-height:40px;color:#fff;font-size:14px}
+.bub.in{align-self:flex-start;background:#1c1c21;color:#d4d4da;border-radius:18px 18px 18px 4px}
+.cur:after{content:"";display:inline-block;width:2px;height:1em;background:currentColor;margin-left:2px;vertical-align:-2px;animation:bl 1s steps(1) infinite}
+@keyframes bl{50%{opacity:0}}
+.scr canvas{width:100%;height:54px;display:block}
+.pun{display:flex;justify-content:space-between;gap:6px;margin:10px 0}
+.pun span{flex:1;text-align:center;background:#1a1a1f;border-radius:10px;padding:6px 0;font-size:16px}
+.mic{width:64px;height:64px;border-radius:50%;background:var(--g);margin:0 auto;display:grid;place-items:center;box-shadow:0 0 30px rgba(236,72,153,.6)}
+.mic svg{width:28px;height:28px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:26px}
+.chip{border:1px solid var(--line);background:transparent;border-radius:99px;padding:10px 18px;transition:all .25s cubic-bezier(.3,1.6,.5,1)}
+.chip:hover{transform:translateY(-2px);border-color:var(--fg)}
+.chip[aria-pressed=true]{background:var(--g);color:#fff;border-color:transparent}
+.play{display:grid;grid-template-columns:1fr 290px;gap:40px;align-items:center}
+.play .phone{animation:none}
+.grid{display:grid;gap:16px}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g2{grid-template-columns:repeat(2,1fr)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:28px}
+.card h3{font-size:26px;margin-bottom:10px}
+.card p{color:var(--mut);font-size:16px}
+.card .big{font:800 44px/1 "Bricolage Grotesque",sans-serif;letter-spacing:-.04em;margin:12px 0 6px;background:var(--g);-webkit-background-clip:text;background-clip:text;color:transparent}
+.bench{margin-top:16px}
+.row{display:grid;grid-template-columns:150px 1fr 70px;gap:14px;align-items:center;margin:14px 0;font-size:15px}
+.trk{height:16px;border-radius:99px;background:var(--line);overflow:hidden}
+.trk i{display:block;height:100%;width:0;border-radius:99px;transition:width 1.6s cubic-bezier(.2,.8,.2,1)}
+.rv{opacity:0;transform:translateY(26px) scale(.97)}
+.rv.in{opacity:1;transform:none;transition:opacity .6s,transform .8s cubic-bezier(.3,1.5,.5,1);transition-delay:calc(var(--i,0)*90ms)}
+.step{display:flex;gap:18px;align-items:flex-start}
+.step .n{flex:none;width:44px;height:44px;border-radius:50%;background:var(--g);color:#fff;display:grid;place-items:center;font:800 20px "Bricolage Grotesque",sans-serif}
+.note{font-size:14px;color:var(--mut);margin-top:12px}
+.dl{text-align:center;padding:110px 0}
+.dl h2{margin:0 auto 18px;max-width:14ch}
+.cs{display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap;margin-top:28px}
+.cs .hash{max-width:min(520px,70vw);padding:9px 12px}
+.reqs{color:var(--mut);margin-top:22px;font-size:15px}
+footer .wrap{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;padding-top:24px;padding-bottom:40px;border-top:1px solid var(--line);color:var(--mut);font-size:14px}
+#toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translate(-50%,30px);background:var(--fg);color:var(--bg);padding:12px 20px;border-radius:12px;font-size:15px;opacity:0;pointer-events:none;transition:all .35s cubic-bezier(.3,1.6,.5,1);z-index:9;max-width:90vw}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+@media(max-width:860px){.hero,.play{grid-template-columns:1fr}.g3,.g2{grid-template-columns:1fr}.row{grid-template-columns:1fr 60px}.row>span:first-child{grid-column:1/-1}section{padding:70px 0}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.mark span,.bang b,.bang em{opacity:1}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav><a class="logo" href="#top" aria-label="wordly!">wordly<i></i></a><button class="tg themebtn" type="button">Dark mode</button></nav>
+<header class="hero" id="top">
+<div>
+<h1 class="mark" aria-label="wordly!"><span style="--k:0">w</span><span style="--k:1">o</span><span style="--k:2">r</span><span style="--k:3">d</span><span style="--k:4">l</span><span style="--k:5">y</span><span class="bang" aria-hidden="true" style="opacity:1;animation:none"><b></b><em></em></span></h1>
+<p class="tag">Instant voice typing for Android. 100% offline. Zero tracking.</p>
+<div class="badges"><span>100% free forever</span><span>Fully open source</span><span>No subscriptions or ads</span><span>Works in airplane mode</span></div>
+<a class="btn dlbtn" href="#download">Download APK (v1.0) <small style="opacity:.8;font-weight:500">58 MB</small></a>
+
+</div>
+<div class="phone" aria-label="Wordly keyboard preview"><div class="scr">
+<div class="stat"><span class="pill">Parakeet v2 · 663 MB</span></div>
+<div class="msgs"><div class="bub in">Are you free to talk later?</div><div class="bub">Yes, call me after five.</div></div>
+<canvas id="vz1"></canvas>
+<div class="pun"><span>.</span><span>,</span><span>?</span><span>!</span><span>’</span></div>
+<div class="mic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></div>
+</div></div>
+</header>
+</div>
+
+<section id="try"><div class="wrap">
+<h2>Try it without a microphone</h2>
+<p class="lead">Pick a sample. This is a simulation, so your browser never asks for mic access.</p>
+<div class="play">
+<div><div class="chips" id="chips"></div><p class="note" id="state">Pick a sample to start the demo.</p></div>
+<div class="phone"><div class="scr"><div class="stat"><span class="pill">Parakeet v2 · 663 MB</span></div>
+<div class="msgs"><div class="bub" id="out" style="display:none"></div></div><canvas id="vz2"></canvas>
+<div class="mic" style="margin-top:10px"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></div></div></div>
+</div></div></section>
+
+<section><div class="wrap">
+<h2>Free, open and private</h2>
+<p class="lead">Three promises, and none of them need an account.</p>
+<div class="grid g3">
+<div class="card rv" style="--i:0"><h3>Completely free</h3><p>No subscriptions, no in-app purchases, no paywalls and no ads.</p></div>
+<div class="card rv" style="--i:1"><h3>Fully open source</h3><p>Built on open engines you can inspect: sherpa-onnx for recognition and Silero VAD for speech detection.</p></div>
+<div class="card rv" style="--i:2"><h3>Offline by design</h3><p>Audio stays in your phone’s memory and is decoded on its own processor. It works on flights and in subways.</p></div>
+</div></div></section>
+
+<section><div class="wrap">
+<h2>Two English models, both under 1 GB</h2>
+<p class="lead">Switch between them anytime in Model Lab.</p>
+<div class="grid g2">
+<div class="card rv" style="--i:0"><h3>NVIDIA Parakeet TDT 0.6B v2</h3><p>INT8 · about 663 MB</p><div class="big">~6.0% WER</div><p>Ranked first on the Open ASR Leaderboard at release. Fast CPU transcription on the phone.</p></div>
+<div class="card rv" style="--i:1"><h3>Whisper Distil-Large v3.5</h3><p>INT8 · about 986 MB</p><div class="big">Noise-ready</div><p>A distilled Whisper Large-v3 for English. Better in noisy rooms and with complex vocabulary.</p></div>
+</div>
+<div class="card bench rv" id="bench"><h3>Time to first word</h3>
+<div class="row"><span>wordly! (model in RAM)</span><div class="trk"><i data-w="10" style="background:var(--g)"></i></div><span>&lt;300 ms</span></div>
+<div class="row"><span>Cloud voice typing, cold start</span><div class="trk"><i data-w="100" style="background:var(--mut)"></i></div><span>~3 s</span></div>
+<p class="note">Illustrative chart of the project’s own targets, not a measurement from your device.</p>
+<button class="tg" id="replay" type="button" style="margin-top:12px">Replay</button></div>
+</div></section>
+
+<section><div class="wrap">
+<h2>Small things that remove friction</h2>
+<div class="grid g2" style="margin-top:34px">
+<div class="card rv" style="--i:0"><h3>Pre-warmed in RAM</h3><p>The model loads when the keyboard opens, so dictation starts without a wait.</p></div>
+<div class="card rv" style="--i:1"><h3>Silero VAD</h3><p>Voice activity detection tolerates breathing pauses of up to 15 seconds.</p></div>
+<div class="card rv" style="--i:2"><h3>Clean formatting</h3><p>Sentences are capitalized and fillers like “um” and “uh” are removed by rule.</p></div>
+<div class="card rv" style="--i:3"><h3>No account</h3><p>Install and type. No email, no login, no tracking ID.</p></div>
+</div></div></section>
+
+<section><div class="wrap">
+<h2>Set up in three steps</h2>
+<div class="grid" style="gap:30px;margin-top:40px;max-width:640px">
+<div class="step rv"><span class="n">1</span><div><h3 style="font-size:24px">Download and install the APK</h3><p class="note" style="margin-top:4px">Allow installs from your browser when Android asks.</p></div></div>
+<div class="step rv" style="--i:1"><span class="n">2</span><div><h3 style="font-size:24px">Turn on Wordly Voice Keyboard</h3><p class="note" style="margin-top:4px">Android Settings, then keyboards.</p></div></div>
+<div class="step rv" style="--i:2"><span class="n">3</span><div><h3 style="font-size:24px">Pick a model in Model Lab</h3><p class="note" style="margin-top:4px">Then dictate in any app.</p></div></div>
+</div></div></section>
+
+<section class="dl" id="download"><div class="wrap">
+<h2>Download wordly!</h2>
+<a class="btn big dlbtn" href="#download">Download Wordly APK</a>
+
+<p class="reqs">Android 8.0 or newer · ARM64-v8a · 8 GB RAM or more recommended</p>
+</div></section>
+
+<footer><div class="wrap"><a class="logo" href="#top">wordly<i></i></a><span>© 2026 Created by Lakshay Malhotra. All rights reserved.</span><button class="tg themebtn" type="button">Dark mode</button></div></footer>
+<div id="toast" role="status"></div>
+
+<script>
+// Direct link to the APK.
+const APK_URL = "https://github.com/jfkcke/wordly/releases/download/v1/Wordly.apk";   // direct link to the APK
+
+
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const toast = m => { const t = $("#toast"); t.textContent = m; t.classList.add("on"); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove("on"), 2600); };
+
+// Theme
+const root = document.documentElement;
+const isDark = () => root.dataset.theme ? root.dataset.theme === "dark" : matchMedia("(prefers-color-scheme:dark)").matches;
+const label = () => $$(".themebtn").forEach(b => b.textContent = isDark() ? "Light mode" : "Dark mode");
+try { const s = localStorage.getItem("wordly-theme"); if (s) root.dataset.theme = s; } catch (e) {}
+label();
+$$(".themebtn").forEach(b => b.onclick = () => { root.dataset.theme = isDark() ? "light" : "dark"; try { localStorage.setItem("wordly-theme", root.dataset.theme); } catch (e) {} label(); });
+
+// Download + checksum
+
+$$(".dlbtn").forEach(b => b.onclick = e => { if (APK_URL) { b.href = APK_URL; } else { e.preventDefault(); toast("APK link isn’t set yet."); } });
+
+
+// 40-bar gradient voice bar
+function viz(c, get) {
+  const x = c.getContext("2d"); let t = 0;
+  const fit = () => { const r = c.getBoundingClientRect(), d = devicePixelRatio || 1; c.width = r.width * d; c.height = r.height * d; x.setTransform(d, 0, 0, d, 0, 0); };
+  fit(); addEventListener("resize", fit);
+  (function f() {
+    const w = c.clientWidth, h = c.clientHeight; x.clearRect(0, 0, w, h);
+    const g = x.createLinearGradient(0, 0, w, 0); g.addColorStop(0, "#7C3AED"); g.addColorStop(1, "#EC4899");
+    x.fillStyle = g; x.shadowColor = "rgba(168,85,247,.75)"; x.shadowBlur = 10; t += .06;
+    const n = 40, s = w / n, L = get();
+    for (let i = 0; i < n; i++) {
+      const env = Math.sin((i + .5) / n * Math.PI);
+      const v = .1 + L * env * (.45 + .55 * Math.abs(Math.sin(t * 2.1 + i * .7) * Math.cos(t * 1.3 + i * .43)));
+      const bh = Math.max(4, v * h);
+      x.beginPath(); (x.roundRect || x.rect).call(x, i * s + s * .2, (h - bh) / 2, s * .6, bh, s * .3); x.fill();
+    }
+    requestAnimationFrame(f);
+  })();
+}
+let lvl = 0;
+viz($("#vz1"), () => .65 + .2 * Math.sin(Date.now() / 600));
+viz($("#vz2"), () => lvl);
+
+// Simulated dictation
+const S = {
+  "Draft an email": "Hi Sarah, thanks for the update. I’ve reviewed the proposal and it looks great. Can we meet Thursday at 3 PM to finalize the details? Best, Alex",
+  "Dictate punctuation": "Wait, really? That’s amazing! Let’s do it: first, the budget; second, the timeline.",
+  "Fast meeting notes": "Action items: Priya sends the deck by Friday. Dev ships the beta next week. Follow up with legal on the privacy policy."
+};
+let run = 0;
+Object.keys(S).forEach(k => { const b = document.createElement("button"); b.className = "chip"; b.type = "button"; b.textContent = k; b.setAttribute("aria-pressed", "false"); b.onclick = () => speak(k, b); $("#chips").append(b); });
+async function speak(k, btn) {
+  const id = ++run, out = $("#out"), st = $("#state"), txt = S[k];
+  $$(".chip").forEach(c => c.setAttribute("aria-pressed", c === btn));
+  out.style.display = "block"; out.textContent = ""; out.classList.add("cur"); st.textContent = "Listening…"; lvl = 1;
+  for (let i = 0; i < txt.length; i++) {
+    if (id !== run) return;
+    out.textContent = txt.slice(0, i + 1); lvl = .55 + Math.random() * .45;
+    await new Promise(r => setTimeout(r, /[.,?!:;]/.test(txt[i]) ? 140 : 28 + Math.random() * 30));
+  }
+  if (id !== run) return;
+  out.classList.remove("cur"); st.textContent = "Done. Pick another sample."; lvl = .04;
+}
+
+// Reveal and benchmark
+const bench = () => $$("#bench .trk i").forEach(i => { i.style.width = "0"; requestAnimationFrame(() => requestAnimationFrame(() => i.style.width = i.dataset.w + "%")); });
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); if (e.target.id === "bench") bench(); io.unobserve(e.target); } }), { threshold: .2 });
+$$(".rv").forEach(e => io.observe(e));
+$("#replay").onclick = bench;
+</script>
+</body>
+</html>
